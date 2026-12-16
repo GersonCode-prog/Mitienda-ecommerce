@@ -2,144 +2,80 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mi Tienda: zapatos, camisas y pantalones al mejor precio. Envíos a toda Guatemala.">
-    <title>Mi Tienda | eCommerce</title>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi Tienda | Una prenda nueva cada día</title>
+    <meta name="description" content="Ropa, zapatos y accesorios con una prenda nueva cada día. Envíos a toda Guatemala.">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <link rel="preload" href="fuentes/lalezar.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/mejoras.css">
+    <script src="js/config.js"></script>
+    <script src="js/dibujo.js"></script>
+    <script src="datos/prendas.js"></script>
+    <script src="js/color-del-dia.js"></script>
 </head>
-<body>
-    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+<body data-pagina="inicio">
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
 
-    <header>
-        <nav class="main-navigation" aria-label="Navegación principal">
-            <a href="index.html" class="store-title">Mi Tienda</a>
-
-            <button type="button" class="menu-toggle" id="menu-toggle"
-                    aria-controls="menu-principal" aria-expanded="false">
-                <i class="fa fa-bars" aria-hidden="true"></i>
-                <span class="sr-only">Abrir menú</span>
-            </button>
-
-            <ul id="menu-principal">
-                <li><a href="index.html" aria-current="page">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="ofertas.html">Ofertas</a></li>
-                <li><a href="mi_cuenta.html">Mi Cuenta</a></li>
-                <li>
-                    <a href="carrito.html">
-                        <i class="fa fa-shopping-cart" aria-hidden="true"></i> Carrito
-                    </a>
-                </li>
+    <header class="cabecera">
+        <a href="index.html" class="marca">Mi Tienda</a>
+        <button type="button" class="boton-menu" id="boton-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+        <nav id="menu" aria-label="Principal">
+            <ul>
+            <li><a href="index.html" aria-current="page">Inicio</a></li>
+            <li><a href="productos.html">Tienda</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+            <li><a href="mi_cuenta.html">Mi cuenta</a></li>
             </ul>
         </nav>
+        <a href="carrito.html" class="ir-carrito">Carrito <span id="cuenta-carrito" hidden>0</span></a>
     </header>
 
     <main id="contenido">
-        <section class="welcome-section" aria-labelledby="titulo-bienvenida">
-            <div class="welcome-text">
-                <h1 id="titulo-bienvenida">Bienvenidos a Mi Tienda</h1>
-                <p>Encuentra los mejores productos al mejor precio. Explora nuestras categorías y descubre ofertas increíbles.</p>
-                <a href="#productos" class="cta-button">Explorar Productos</a>
-            </div>
-            <div class="welcome-image">
-                <img src="img/ecco.png" alt="Zapatos y ropa destacados de Mi Tienda"
-                     width="600" height="400">
+        <section class="portada">
+            <div class="lazo" id="lazo"></div>
+            <div class="portada-zocalo">
+                <div class="portada-texto">
+                    <h1>Cada día tendemos una prenda nueva</h1>
+                    <p>Ropa, zapatos y accesorios para todos los días, con envíos a toda Guatemala.</p>
+                </div>
+                <div class="portada-hoy" id="hoy"></div>
             </div>
         </section>
 
-        <section id="productos" aria-label="Catálogo de productos">
-            <h2>Zapatos</h2>
-            <div class="products" id="zapatos">
-                <!-- Productos de zapatos se agregarán aquí dinámicamente -->
+        <section class="bloque" aria-labelledby="t-recientes">
+            <div class="titulo">
+                <h2 id="t-recientes">Los días anteriores</h2>
+                <a class="boton" href="productos.html">Ver toda la tienda</a>
             </div>
-
-            <h2>Camisas</h2>
-            <div class="products" id="camisas">
-                <!-- Productos de camisas se agregarán aquí dinámicamente -->
-            </div>
-
-            <h2>Pantalones</h2>
-            <div class="products" id="pantalones">
-                <!-- Productos de pantalones se agregarán aquí dinámicamente -->
-            </div>
+            <ul class="calle" id="recientes"></ul>
         </section>
 
-        <section id="contacto" aria-labelledby="titulo-contacto">
-            <div class="info-container">
-                <div class="contact-info">
-                    <div class="contact-box">
-                        <h2 id="titulo-contacto">Contacto y Ubicación</h2>
-                        <address>
-                            <p><strong>Teléfono:</strong> <a href="tel:+123456789">+123 456 789</a></p>
-                            <p><strong>Email:</strong> <a href="mailto:contacto@mitienda.com">contacto@mitienda.com</a></p>
-                            <p><strong>Dirección:</strong> Calle Falsa 123, Ciudad, País</p>
-                        </address>
-                    </div>
-                </div>
-
-                <div class="payment-info">
-                    <div class="payment-box">
-                        <h2>Envíos a toda Guatemala</h2>
-                        <h3>Métodos de Pago</h3>
-                        <ul class="payment-icons">
-                            <li><i class="fa fa-cc-visa" aria-hidden="true"></i><span class="sr-only">Visa</span></li>
-                            <li><i class="fa fa-cc-mastercard" aria-hidden="true"></i><span class="sr-only">Mastercard</span></li>
-                            <li><i class="fa fa-cc-paypal" aria-hidden="true"></i><span class="sr-only">PayPal</span></li>
-                        </ul>
-
-                        <div class="social-buttons">
-                            <a href="https://wa.me/yourphonenumber" target="_blank" rel="noopener noreferrer"
-                               aria-label="Escríbenos por WhatsApp">
-                                <i class="fa fa-whatsapp" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.facebook.com/yourpage" target="_blank" rel="noopener noreferrer"
-                               aria-label="Visítanos en Facebook">
-                                <i class="fa fa-facebook" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <section class="bloque ofertas-inicio" id="bloque-ofertas" aria-labelledby="t-ofertas" hidden>
+            <div class="ofertas-texto">
+                <h2 id="t-ofertas">A los 30 días, baja 20%</h2>
+                <p>Cuando una prenda cumple un mes en el lazo, le bajamos el precio. Cada una dice en qué fecha le toca.</p>
+                <a class="boton" href="ofertas.html">Ver las ofertas</a>
             </div>
+            <ul class="calle de-tres" id="muestra-ofertas"></ul>
+        </section>
 
-            <div class="map-container">
-                <div class="map">
-                    <iframe title="Ubicación de Mi Tienda en Guazacapán"
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15727.13539401404!2d-90.05886566036014!3d14.222833120498735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858845095ffc7265%3A0x9000c1ce4476a54a!2sGuazacap%C3%A1n!5e0!3m2!1sen!2sgt!4v1621675655268!5m2!1sen!2sgt"
-                            allowfullscreen loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
+        <section class="contacto" aria-labelledby="t-contacto">
+            <div class="contacto-texto">
+                <h2 id="t-contacto">Dónde estamos</h2>
+                <p id="direccion">Guazacapán, Santa Rosa</p>
+                <p>Enviamos a toda Guatemala. Aceptamos Visa, Mastercard y PayPal.</p>
+                <ul id="formas-contacto" hidden></ul>
             </div>
+            <iframe title="Mapa de Guazacapán, Santa Rosa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15727.13539401404!2d-90.05886566036014!3d14.222833120498735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858845095ffc7265%3A0x9000c1ce4476a54a!2sGuazacap%C3%A1n!5e0!3m2!1ses!2sgt!4v1621675655268!5m2!1ses!2sgt"></iframe>
         </section>
     </main>
 
-    <div class="cart-modal" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito">
-        <h2 id="titulo-carrito">Carrito de Compras</h2>
-        <ul id="cart-items"></ul>
-        <button type="button" id="close-cart">Cerrar</button>
-    </div>
-
-    <footer>
-        <p>Copyright &copy; <span id="anio-actual">2026</span> <a href="#">Gerson Batun</a>. Todos los derechos reservados.</p>
+    <footer class="pie">
+        <p>Mi Tienda, Guazacapán, Santa Rosa. Envíos a toda Guatemala.</p>
+        <p>&copy; <span id="anio">2026</span> Gerson Batun. Todos los derechos reservados.</p>
     </footer>
 
-    <script src="js/script.js" defer></script>
-    <script>
-        // Año dinámico en el footer
-        document.getElementById('anio-actual').textContent = new Date().getFullYear();
-
-        // Menú móvil
-        (function () {
-            var boton = document.getElementById('menu-toggle');
-            var menu = document.getElementById('menu-principal');
-            boton.addEventListener('click', function () {
-                var abierto = boton.getAttribute('aria-expanded') === 'true';
-                boton.setAttribute('aria-expanded', String(!abierto));
-                menu.classList.toggle('abierto', !abierto);
-            });
-        })();
-    </script>
+    <script src="js/tienda.js"></script>
 </body>
 </html>

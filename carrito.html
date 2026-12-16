@@ -2,40 +2,72 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eCommerce Básico</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrito | Mi Tienda</title>
+    <meta name="description" content="Revisa tu carrito y haz tu pedido.">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <link rel="preload" href="fuentes/lalezar.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/config.js"></script>
+    <script src="js/dibujo.js"></script>
+    <script src="datos/prendas.js"></script>
+    <script src="js/color-del-dia.js"></script>
 </head>
-<body>
-    <header>
-        <nav class="main-navigation">
-            <h1 class="store-title">Mi Tienda</h1>
+<body data-pagina="carrito">
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <a href="index.html" class="marca">Mi Tienda</a>
+        <button type="button" class="boton-menu" id="boton-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+        <nav id="menu" aria-label="Principal">
             <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="ofertas.html">Ofertas</a></li>
-                <li><a href="mi_cuenta.html">Mi Cuenta</a></li>
-                <li><a href="carrito.html">Carrito</a></li>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Tienda</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+            <li><a href="mi_cuenta.html">Mi cuenta</a></li>
             </ul>
         </nav>
+        <a href="carrito.html" class="ir-carrito" aria-current="page">Carrito <span id="cuenta-carrito" hidden>0</span></a>
     </header>
-    <div class="cart-container">
-        <h2>Carrito de Compras</h2>
-        <div class="cart-items">
-            <!-- Aquí puedes mostrar los elementos del carrito -->
-            <div class="cart-item">
-                <p>Producto 1 - $10.00</p>
-            </div>
-            <div class="cart-item">
-                <p>Producto 2 - $15.00</p>
-            </div>
+
+    <main id="contenido">
+        <div class="vacio" id="carrito-vacio" hidden>
+            <h1>Tu carrito está vacío</h1>
+            <p>Agrega una prenda y aquí verás el total.</p>
+            <a class="boton" href="productos.html">Ver toda la tienda</a>
         </div>
-        <div class="cart-total">
-            <h3>Total:</h3>
-            <p>$25.00</p>
+        <div class="vacio" id="pedido-listo" role="status" hidden>
+            <h1 tabindex="-1">Pedido hecho</h1>
+            <p></p>
+            <a class="boton" href="mi_cuenta.html">Ver mis pedidos</a>
         </div>
-        <button onclick="checkout()">Realizar Compra</button>
-    </div>
-    <script src="js/script.js"></script>
+        <div class="dos-columnas" id="carrito-lleno" hidden>
+            <section aria-labelledby="t-carrito">
+                <h1 id="t-carrito">Tu carrito</h1>
+                <ul class="renglones" id="renglones"></ul>
+                <p class="total">Total <strong id="total"></strong></p>
+            </section>
+            <section aria-labelledby="t-entrega">
+                <h2 id="t-entrega">Datos de entrega</h2>
+                <form id="pedido" class="formulario">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" autocomplete="name" required>
+                    <label for="telefono">Teléfono</label>
+                    <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required>
+                    <label for="direccion">Dirección de entrega</label>
+                    <textarea id="direccion" name="direccion" rows="3" autocomplete="street-address" required></textarea>
+                    <button class="boton" type="submit" id="enviar-pedido">Hacer pedido</button>
+                    <p class="nota" id="nota-pedido"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="pie">
+        <p>Mi Tienda, Guazacapán, Santa Rosa. Envíos a toda Guatemala.</p>
+        <p>&copy; <span id="anio">2026</span> Gerson Batun. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/tienda.js"></script>
 </body>
 </html>

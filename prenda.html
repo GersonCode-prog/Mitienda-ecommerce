@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prenda | Mi Tienda</title>
+    <meta name="description" content="Detalle de la prenda, tallas y precio.">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <link rel="preload" href="fuentes/lalezar.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/config.js"></script>
+    <script src="js/dibujo.js"></script>
+    <script src="datos/prendas.js"></script>
+    <script src="js/color-del-dia.js"></script>
+</head>
+<body data-pagina="prenda">
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <a href="index.html" class="marca">Mi Tienda</a>
+        <button type="button" class="boton-menu" id="boton-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+        <nav id="menu" aria-label="Principal">
+            <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Tienda</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+            <li><a href="mi_cuenta.html">Mi cuenta</a></li>
+            </ul>
+        </nav>
+        <a href="carrito.html" class="ir-carrito">Carrito <span id="cuenta-carrito" hidden>0</span></a>
+    </header>
+
+    <main id="contenido">
+        <div id="detalle"></div>
+        <section class="bloque" id="bloque-otras" aria-labelledby="t-otras" hidden>
+            <div class="titulo"><h2 id="t-otras">También en el lazo</h2></div>
+            <ul class="calle" id="otras"></ul>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Mi Tienda, Guazacapán, Santa Rosa. Envíos a toda Guatemala.</p>
+        <p>&copy; <span id="anio">2026</span> Gerson Batun. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/tienda.js"></script>
+</body>
+</html>

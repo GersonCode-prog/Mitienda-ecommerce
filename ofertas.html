@@ -2,74 +2,55 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eCommerce Básico</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ofertas | Mi Tienda</title>
+    <meta name="description" content="Prendas con 20% de descuento por cumplir 30 días en el lazo.">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <link rel="preload" href="fuentes/lalezar.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/config.js"></script>
+    <script src="js/dibujo.js"></script>
+    <script src="datos/prendas.js"></script>
+    <script src="js/color-del-dia.js"></script>
 </head>
-<body>
-    <header>
-        <nav class="main-navigation">
-            <h1 class="store-title">Mi Tienda</h1>
+<body data-pagina="ofertas">
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <a href="index.html" class="marca">Mi Tienda</a>
+        <button type="button" class="boton-menu" id="boton-menu" aria-controls="menu" aria-expanded="false">Menú</button>
+        <nav id="menu" aria-label="Principal">
             <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="ofertas.html">Ofertas</a></li>
-                <li><a href="mi_cuenta.html">Mi Cuenta</a></li>
-                <li><a href="carrito.html">Carrito</a></li>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Tienda</a></li>
+            <li><a href="ofertas.html" aria-current="page">Ofertas</a></li>
+            <li><a href="mi_cuenta.html">Mi cuenta</a></li>
             </ul>
         </nav>
+        <a href="carrito.html" class="ir-carrito">Carrito <span id="cuenta-carrito" hidden>0</span></a>
     </header>
-    <h1>Ofertas del Mes</h1>
-        <div class="products" id="ofertas">
-            <!-- Productos en oferta se agregarán aquí dinámicamente -->
-        </div>
-    </main>
-    <div class="cart-modal" id="cart-modal">
-        <h2>Carrito de Compras</h2>
-        <ul id="cart-items"></ul>
-        <button id="close-cart">Cerrar</button>
-    </div>
-    <section id="contacto">
-        <div class="info-container">
-            <div class="contact-info">
-                <div class="contact-box">
-                    <h2>Contacto y Ubicación</h2>
-                    <p><strong>Teléfono:</strong> +123 456 789</p>
-                    <p><strong>Email:</strong> contacto@mitienda.com</p>
-                    <p><strong>Dirección:</strong> Calle Falsa 123, Ciudad, País</p>
-                </div>
-            </div>
-            <div class="payment-info">
-                <div class="payment-box">
-                    <h1>Envios a toda Guatemala</h1>
-                    <h3>Métodos de Pago</h3>
-                    <p>
-                        <i class="fa fa-cc-visa" style="font-size:44px"></i> 
-                        <i class="fa fa-cc-mastercard" style="font-size:44px"></i> 
-                        <i class="fa fa-cc-paypal"style="font-size:44px"></i>
-                    </p>
-                    <div class="social-buttons ml-3">
-                        <a href="https://wa.me/yourphonenumber" target="_blank"><i class="fa fa-whatsapp" style="font-size:24px"></i></a>
-                        <a href="https://www.facebook.com/yourpage" target="_blank"><i class="fa fa-facebook" style="font-size:24px"></i></a>
-                    </div>
 
-                  </div>
-            </div>
+    <main id="contenido">
+        <div class="encabezado">
+            <h1>Ofertas</h1>
+            <p>Toda prenda que cumple 30 días en el lazo baja 20%. No hay cupones ni fechas especiales.</p>
         </div>
-       
-        <div class="map-container">
-            <div class="map">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15727.13539401404!2d-90.05886566036014!3d14.222833120498735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858845095ffc7265%3A0x9000c1ce4476a54a!2sGuazacap%C3%A1n!5e0!3m2!1sen!2sgt!4v1621675655268!5m2!1sen!2sgt" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-            </div>
+        <ul class="calle" id="ofertas"></ul>
+        <div class="vacio" id="sin-ofertas" hidden>
+            <h2>Todavía no hay prendas en oferta</h2>
+            <p>Abajo puedes ver cuáles bajan pronto y en qué fecha.</p>
         </div>
-    </section>
-    <!-- Footer Start -->
-    <footer>
-        <p class="mb-2 text-white">Copyright &copy; <a class="font-weight-bold" href="#">Gerson Batun</a>. Todos los derechos reservados.</a></p>
+        <section class="proximas" id="bloque-proximas" aria-labelledby="t-proximas" hidden>
+            <h2 id="t-proximas">Las próximas en bajar</h2>
+            <ul id="proximas"></ul>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Mi Tienda, Guazacapán, Santa Rosa. Envíos a toda Guatemala.</p>
+        <p>&copy; <span id="anio">2026</span> Gerson Batun. Todos los derechos reservados.</p>
     </footer>
-<!-- Footer End -->
-    
-    <script src="js/ofertas.js"></script>
+
+    <script src="js/tienda.js"></script>
 </body>
 </html>

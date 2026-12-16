@@ -1,46 +1,57 @@
-**Mi Tienda - Proyecto de eCommerce**
+# Mi Tienda
 
-**Descripción:**
-Mi Tienda es un proyecto de eCommerce diseñado para proporcionar una experiencia de compra en línea intuitiva y atractiva para los usuarios. Ofrece una amplia selección de productos, incluyendo zapatos, camisas y pantalones, con promociones especiales destacadas en la sección de Ofertas del Mes.
+Tienda en línea de ropa, zapatos y accesorios, con una prenda nueva cada día. Está hecha con HTML, CSS y JavaScript, sin instalar nada: abre `index.html` en el navegador y funciona.
 
-**Características Principales:**
+## Cómo está pensada
 
-Navegación Intuitiva: La barra de navegación permite a los usuarios acceder fácilmente a diferentes secciones del sitio, como Inicio, Productos, Ofertas, Mi Cuenta y Carrito.
+- **El lazo.** La portada muestra las prendas más recientes colgadas en un lazo. La más nueva le da sus colores a todo el sitio, así que la tienda cambia de color cada día.
+- **Cada prenda en su casa.** Las fichas están pintadas como casas de pueblo, con pared y zócalo.
+- **Ofertas automáticas.** A los 30 días de publicada, una prenda baja 20%.
+- **Dibujos propios.** Cada prenda se dibuja en SVG a partir de su tipo, patrón y colores.
 
-Exploración de Productos: Los usuarios pueden explorar productos en categorías específicas, como zapatos, camisas y pantalones, para encontrar lo que necesitan de manera rápida y sencilla.
+## Páginas
 
-Ofertas del Mes: Destaca promociones especiales y descuentos en productos seleccionados, brindando a los usuarios la oportunidad de aprovechar ofertas exclusivas.
+| Archivo | Qué hace |
+| --- | --- |
+| `index.html` | El lazo, los días anteriores, las ofertas y la ubicación |
+| `productos.html` | Todo el catálogo, con búsqueda, categorías y orden por precio |
+| `prenda.html` | Detalle de una prenda y elección de talla |
+| `ofertas.html` | Prendas con descuento y las próximas en bajar |
+| `carrito.html` | Carrito y pedido |
+| `mi_cuenta.html` | Datos de entrega y pedidos, guardados en el navegador |
 
-Carrito de Compras: Permite a los usuarios agregar productos al carrito y finalizar la compra de manera conveniente, revisando un resumen de los artículos seleccionados antes de realizar el pago.
+## Configuración
 
-Información de Contacto: Proporciona información de contacto, como número de teléfono, correo electrónico y dirección física, para que los usuarios puedan comunicarse con la tienda si tienen alguna pregunta o inquietud.
+En `js/config.js` van el WhatsApp, el correo, Facebook, los días para la oferta y el descuento. Con un número de WhatsApp, el carrito envía el pedido por ahí. Sin él, la tienda funciona como demostración.
 
-Métodos de Pago Variados: Acepta varios métodos de pago, incluyendo Visa, Mastercard y PayPal, para brindar opciones de pago flexibles a los clientes.
+## Agregar una prenda
 
-Integración con Redes Sociales: Incluye enlaces a las redes sociales de la tienda, como WhatsApp y Facebook, para que los usuarios puedan seguir la marca y mantenerse actualizados sobre las últimas novedades y promociones.
+1. Mira qué se puede usar: `node herramientas/agregar-prenda.js --estado`
+2. Escribe la prenda en un archivo JSON:
 
-**Instrucciones de Uso:**
+```json
+{
+  "nombre": "Playera Semuc",
+  "tipo": "playera",
+  "patron": "liso",
+  "color": "#1f7f74",
+  "color2": "#f7f4ec",
+  "color3": "#f2b632",
+  "estampa": "hoja",
+  "pared": "rosa",
+  "precio": 95,
+  "descripcion": "Algodón suave color poza, con una hoja al frente."
+}
+```
 
-Clona o descarga el repositorio en tu máquina local.
-Abre el archivo index.html en tu navegador web para acceder al sitio.
-Navega a través de las diferentes secciones del sitio utilizando la barra de navegación.
-Explora los productos disponibles en las categorías de zapatos, camisas y pantalones.
-Agrega productos al carrito y finaliza la compra según sea necesario.
-Utiliza la información de contacto proporcionada si necesitas ayuda o asistencia adicional.
-**Tecnologías Utilizadas:**
+3. Agrégala: `node herramientas/agregar-prenda.js nueva.json`
 
-HTML5
-CSS3
-JavaScript
-Recursos Externos:
+Para usar una foto tuya en lugar del dibujo, agrega `"foto": "img/mi-foto.jpg"`.
 
-Font Awesome (para iconos)
-Google Maps API (para integración del mapa)
-Bootstrap (opcional para estilos adicionales)
-**Autor:**
-Gerson Batun
+## Créditos
 
---
+Hecho por Gerson Batun. Tipografías: Lalezar y Karla, con licencia SIL Open Font License (ver `fuentes/`).
 
-**Licencia:**
-Este proyecto está bajo la Licencia MIT. Consulta el archivo LICENSE para obtener más detalles.
+## Licencia
+
+MIT.
